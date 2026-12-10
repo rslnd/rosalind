@@ -58,6 +58,7 @@ export class ReportsScreen extends React.Component {
       sendEmail,
       sendEmailTest,
       viewAppointments,
+      showAssigneeReport,
       calendars = []
     } = this.props
 
@@ -105,7 +106,7 @@ export class ReportsScreen extends React.Component {
               {
                 isForecast
                   ? <Forecast forecast={statistics.forecast} date={date} />
-                  : <Statistics statistics={statistics} />
+                  : <Statistics statistics={statistics} showAssigneeReport={showAssigneeReport} />
               }
 
               <div className='hide-print'>

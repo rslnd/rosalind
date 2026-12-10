@@ -225,6 +225,12 @@ export const schema = new SimpleSchema({
     optional: true
   },
 
+  // Show the per-doctor table in the daily report (Tagesbericht)
+  showAssigneeReport: {
+    type: Boolean,
+    optional: true
+  },
+
   sameQuarterWarning: {
     type: Boolean,
     optional: true

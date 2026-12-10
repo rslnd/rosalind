@@ -118,6 +118,11 @@ const structure = ({ getCalendarName, getAssigneeName }) => [
     type: Boolean
   },
   {
+    header: 'Tagesbericht: ÄrztInnen-Tabelle',
+    field: 'showAssigneeReport',
+    type: Boolean
+  },
+  {
     header: 'Einschub',
     field: 'allowUnassigned',
     type: Boolean

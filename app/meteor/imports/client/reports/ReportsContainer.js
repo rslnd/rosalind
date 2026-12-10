@@ -42,6 +42,8 @@ const namesComposer = (props) => {
   return {
     ...props,
     calendars,
+    // Per-doctor table is opt-in: shown if any calendar enables it
+    showAssigneeReport: Calendars.find({ showAssigneeReport: true }).count() > 0,
     mapUserIdToName: id => nameById[id],
     mapUserIdToUsername: id => usernameById[id]
   }

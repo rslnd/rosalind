@@ -35,7 +35,10 @@ export const sendEmail = async (args = {}) => {
       return false
     }
 
-    const { title, text } = renderEmail({ statistics })
+    const { title, text } = renderEmail({
+      statistics,
+      showAssigneeReport: !!(await Calendars.findOneAsync({ showAssigneeReport: true }))
+    })
     const pdf = await renderPdf({ day })
 
     if (!pdf) {

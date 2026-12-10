@@ -33,7 +33,7 @@ const dayTitle = (date) => {
 }
 
 // Retrospective report for the selected (past) day.
-export const Statistics = ({ statistics }) => {
+export const Statistics = ({ statistics, showAssigneeReport }) => {
   if (!statistics) { return null }
 
   const { current = {}, assignees = [], leadTime } = statistics
@@ -59,13 +59,13 @@ export const Statistics = ({ statistics }) => {
         <PracticeTotals total={current.total} einschub={einschubCount} />
       </Box>
 
-      {/* Pro Arzt */}
-      <Box
+      {/* Pro Arzt (opt-in per calendar) */}
+      {showAssigneeReport && <Box
         title={<span>{__('reports.assignee_plural')}<span style={badgeStyle}>{doctorCount}</span></span>}
         icon='users'
         boxStyle={avoidBreak}>
         <StatisticsTable total={current.total} assignees={assignees} />
-      </Box>
+      </Box>}
 
       {/* Vorlaufzeit Online vs. intern */}
       <Box title={__('reports.forecastLeadTitle')} icon='bar-chart' boxStyle={avoidBreak}>

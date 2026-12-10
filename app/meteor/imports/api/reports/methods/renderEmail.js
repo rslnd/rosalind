@@ -59,7 +59,7 @@ const renderAssignee = (a) => {
   ].join('\n')
 }
 
-export const renderEmail = ({ statistics }) => {
+export const renderEmail = ({ statistics, showAssigneeReport = false }) => {
   const cur = statistics.current || {}
   const assignees = statistics.assignees || []
 
@@ -76,14 +76,14 @@ export const renderEmail = ({ statistics }) => {
 
   const totalSection = renderTotal(cur.total, { doctorCount, einschub })
 
-  const assigneesSection = [
-    'PRO ÄRZTIN',
-    assignees.map(renderAssignee).join('\n\n')
-  ].join('\n\n')
+  // Per-doctor blocks are opt-in per calendar (showAssigneeReport)
+  const assigneesSection = showAssigneeReport
+    ? ['PRO ÄRZTIN', assignees.map(renderAssignee).join('\n\n')].join('\n\n')
+    : null
 
   const footer = 'Details inkl. Grafik (Vorlaufzeit der Terminbuchung) im PDF-Anhang.'
 
-  const text = [header, totalSection, assigneesSection, footer].join('\n\n\n') + '\n\n'
+  const text = [header, totalSection, assigneesSection, footer].filter(s => s != null).join('\n\n\n') + '\n\n'
 
   return { title, text }
 }

@@ -94,16 +94,22 @@ describe('reports', () => {
       expect(rendered.text.endsWith('im PDF-Anhang.\n\n')).to.equal(true)
     })
 
-    it('renders one block per doctor with the table columns of the report', () => {
-      expect(rendered.text).to.include('PRO ÄRZTIN')
-      expect(rendered.text).to.include('Dr. A')
-      expect(rendered.text).to.include('  Geplante Stunden: 8 h')
-      expect(rendered.text).to.include('  Auslastung: 80 %')
-      expect(rendered.text).to.include('  Slots: 150')
-      expect(rendered.text).to.include('  Termine: 120')
-      expect(rendered.text).to.include('  Erschienen: 110')
-      expect(rendered.text).to.include('  Kasse / Privat: 80 / 40')
-      expect(rendered.text).to.include('  PatientInnen / Std: 13,8')
+    it('omits the per-doctor blocks by default', () => {
+      expect(rendered.text).to.not.include('PRO ÄRZTIN')
+      expect(rendered.text).to.not.include('Dr. A')
+    })
+
+    it('renders one block per doctor with the table columns of the report when enabled', () => {
+      const { text } = renderEmail({ statistics, showAssigneeReport: true })
+      expect(text).to.include('PRO ÄRZTIN')
+      expect(text).to.include('Dr. A')
+      expect(text).to.include('  Geplante Stunden: 8 h')
+      expect(text).to.include('  Auslastung: 80 %')
+      expect(text).to.include('  Slots: 150')
+      expect(text).to.include('  Termine: 120')
+      expect(text).to.include('  Erschienen: 110')
+      expect(text).to.include('  Kasse / Privat: 80 / 40')
+      expect(text).to.include('  PatientInnen / Std: 13,8')
     })
   })
 })
